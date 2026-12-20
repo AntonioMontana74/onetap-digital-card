@@ -219,6 +219,7 @@
     }
     .save-contact { margin-top:10px; border-color:#505050; }
     .save-contact .icon { color:#fff; }
+    .contact-hint { margin:10px auto 0; max-width:320px; color:#929292; font-size:12px; line-height:1.5; text-align:center; }
   </style>
 </head>
 <body>
@@ -266,13 +267,14 @@
         <span id="phone-number">+996 220 233 693</span>
         <svg class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15 15 5 M6 5h9v9"/></svg>
       </a>
-      <a class="contact save-contact" href="contact.vcf" aria-label="Сохранить контакт Нурислам Нурлисович">
+      <a class="contact save-contact" href="/api/contact" id="save-contact" aria-label="Сохранить контакт Нурислам Нурлисович">
         <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="9" cy="7" r="3.5"/><path d="M2.5 20v-2a6.5 6.5 0 0 1 11-4.7 M18 12v8 M14 16h8"/>
         </svg>
         СОХРАНИТЬ КОНТАКТ
         <svg class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15 15 5 M6 5h9v9"/></svg>
       </a>
+      <p class="contact-hint" id="contact-hint" hidden>Если карточка скачалась, откройте её и выберите сохранение в Контакты.</p>
     </main>
     <footer>
       <div class="footer-brand">ONETAP®</div>
@@ -294,6 +296,9 @@
     for (const key of ["name"]) {
       document.getElementById(key).textContent = profile[key];
     }
+    document.getElementById("save-contact").addEventListener("click", () => {
+      document.getElementById("contact-hint").hidden = false;
+    });
     document.title = "ONETAP — " + profile.name;
     document.getElementById("portrait").src = profile.photo;
     document.getElementById("phone-number").textContent = profile.phone;
